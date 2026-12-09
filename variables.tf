@@ -24,6 +24,10 @@ Optional:
     - subnet_mapping (block):
         - ip_address_type (optional)
         - subnet_id (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -51,6 +55,11 @@ EOT
       ip_address_type = optional(string)
       subnet_id       = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }

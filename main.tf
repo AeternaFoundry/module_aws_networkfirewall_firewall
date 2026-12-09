@@ -37,5 +37,14 @@ resource "aws_networkfirewall_firewall" "networkfirewall_firewalls" {
       subnet_id       = subnet_mapping.value.subnet_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
